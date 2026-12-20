@@ -1,7 +1,6 @@
 
 # version
-# Betaflight / STM32G47X (G473) 2026.6.0-alpha Mar  2 2026 / 15:05:22 (26b3b6761) MSP API: 1.48
-# config rev: e2f254e
+# Betaflight / STM32G47X (G473) 2026.6.0-alpha Apr 15 2026 / 16:24:57 (norevision) MSP API: 1.48
 
 # start the command batch
 batch start
@@ -14,11 +13,9 @@ manufacturer_id BEFH
 mcu_id REDACTED
 signature REDACTED
 
-# name: ratao
+# name: AIR75 C
 
 # feature
-feature -AIRMODE
-feature LED_STRIP
 feature OSD
 
 # beacon
@@ -27,14 +24,10 @@ beacon RX_SET
 
 # aux
 aux 0 0 0 1700 2100 0 0
-aux 1 1 1 1700 2100 0 0
+aux 1 1 1 900 1300 0 0
 aux 2 2 1 1300 1700 0 0
-aux 3 13 2 1300 1700 0 0
-aux 4 28 3 1475 2100 0 0
-aux 5 35 2 1700 2100 0 0
-
-# adjrange
-adjrange 0 0 4 900 2100 12 4 0 0
+aux 3 13 3 1700 2100 0 0
+aux 4 35 2 1700 2100 0 0
 
 # vtxtable
 vtxtable bands 6
@@ -52,19 +45,20 @@ vtxtable powerlabels 25 100 200 400 PIT
 # master
 set gyro_lpf1_static_hz = 0
 set gyro_lpf2_static_hz = 550
-set dyn_notch_count = 2
+set gyro_notch1_hz = 155
+set gyro_notch1_cutoff = 130
+set dyn_notch_count = 1
 set dyn_notch_q = 500
 set dyn_notch_max_hz = 500
 set gyro_lpf1_dyn_min_hz = 0
 set gyro_lpf1_dyn_max_hz = 550
-set acc_calibration = 104,-28,-64,1
+set acc_calibration = 24,5,-51,1
+set motor_idle = 350
 set dshot_bidir = ON
 set dshot_bitbang = AUTO
 set motor_pwm_protocol = DSHOT300
 set motor_poles = 12
 set align_board_yaw = -45
-set vbat_max_cell_voltage = 440
-set vbat_warning_cell_voltage = 345
 set vbat_scale = 113
 set ibata_offset = -600
 set yaw_motors_reversed = ON
@@ -73,26 +67,25 @@ set pid_process_denom = 2
 set simplified_gyro_filter_multiplier = 110
 set osd_rssi_alarm = 0
 set osd_rssi_dbm_alarm = -99
-set osd_cap_alarm = 256
+set osd_cap_alarm = 0
 set osd_alt_alarm = 0
 set osd_vbat_pos = 2401
 set osd_rssi_pos = 226
-set osd_link_quality_pos = 2337
-set osd_rssi_dbm_pos = 2305
+set osd_link_quality_pos = 2369
+set osd_rssi_dbm_pos = 2337
 set osd_tim_1_pos = 386
 set osd_tim_2_pos = 2454
 set osd_remaining_time_estimate_pos = 33
 set osd_flymode_pos = 2422
 set osd_throttle_pos = 2390
 set osd_vtx_channel_pos = 2081
-set osd_current_pos = 2368
-set osd_mah_drawn_pos = 2434
-set osd_craft_name_pos = 2125
-set osd_pilot_name_pos = 2091
+set osd_crosshairs_pos = 2253
+set osd_current_pos = 2432
+set osd_mah_drawn_pos = 386
+set osd_craft_name_pos = 2443
 set osd_home_dist_pos = 98
 set osd_flight_dist_pos = 130
-set osd_pidrate_profile_pos = 173
-set osd_warnings_pos = 2409
+set osd_warnings_pos = 2378
 set osd_avg_cell_voltage_pos = 44
 set osd_pit_ang_pos = 97
 set osd_rol_ang_pos = 65
@@ -100,21 +93,18 @@ set osd_disarmed_pos = 267
 set osd_esc_tmp_pos = 163
 set osd_esc_rpm_pos = 150
 set osd_core_temp_pos = 278
-set osd_rate_profile_name_pos = 2102
-set osd_stat_bitmask = 1344288556
+set osd_displayport_device = MAX7456
 set vtx_band = 5
-set vtx_channel = 8
-set vtx_power = 1
-set vtx_freq = 5917
-set craft_name = ratao
-set pilot_name = samueloph
+set vtx_channel = 3
+set vtx_power = 4
+set vtx_freq = 5732
+set vcd_video_system = NTSC
+set craft_name = AIR75 C
 
 profile 0
 
 # profile 0
 set profile_name = GF 1614
-set vbat_sag_compensation = 100
-set crash_recovery = ON
 set throttle_boost = 0
 set p_pitch = 35
 set i_pitch = 63
@@ -150,56 +140,34 @@ profile 0
 rateprofile 0
 
 # rateprofile 0
-set rateprofile_name = scaleoff
-set thr_mid = 23
+set thr_mid = 25
 set thr_expo = 45
-set thr_hover = 20
-set roll_rc_rate = 16
-set pitch_rc_rate = 16
-set yaw_rc_rate = 16
-set roll_expo = 56
-set pitch_expo = 56
-set yaw_expo = 56
-set roll_srate = 53
-set pitch_srate = 53
-set yaw_srate = 53
+set thr_hover = 16
+set roll_srate = 58
+set pitch_srate = 58
+set yaw_srate = 50
 
 rateprofile 1
 
-# rateprofile 1
-set rateprofile_name = scale70
-set roll_rc_rate = 16
-set pitch_rc_rate = 16
-set yaw_rc_rate = 16
-set roll_expo = 56
-set pitch_expo = 56
-set yaw_expo = 56
-set roll_srate = 53
-set pitch_srate = 53
-set yaw_srate = 53
-set throttle_limit_type = SCALE
-set throttle_limit_percent = 70
-
 rateprofile 2
-
-# rateprofile 2
-set rateprofile_name = scale60
-set roll_rc_rate = 16
-set pitch_rc_rate = 16
-set yaw_rc_rate = 16
-set roll_expo = 56
-set pitch_expo = 56
-set yaw_expo = 56
-set roll_srate = 53
-set pitch_srate = 53
-set yaw_srate = 53
-set throttle_limit_type = SCALE
-set throttle_limit_percent = 60
 
 rateprofile 3
 
+battery_profile 0
+
+# battery_profile 0
+set vbat_max_cell_voltage = 440
+set vbat_warning_cell_voltage = 345
+
+battery_profile 1
+
+battery_profile 2
+
 # restore original rateprofile selection
 rateprofile 0
+
+# restore original battery_profile selection
+battery_profile 0
 
 # save configuration
 save
