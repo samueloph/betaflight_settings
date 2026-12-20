@@ -13,9 +13,10 @@ manufacturer_id BEFH
 mcu_id REDACTED
 signature REDACTED
 
-# name: AIR65 C
+# name: piolho
 
 # feature
+feature -AIRMODE
 feature OSD
 
 # beacon
@@ -24,10 +25,14 @@ beacon RX_SET
 
 # aux
 aux 0 0 0 1700 2100 0 0
-aux 1 1 1 900 1300 0 0
+aux 1 1 1 1700 2100 0 0
 aux 2 2 1 1300 1700 0 0
-aux 3 13 3 1700 2100 0 0
-aux 4 35 2 1700 2100 0 0
+aux 3 13 2 1300 1700 0 0
+aux 4 28 3 1400 2100 0 0
+aux 5 35 2 1700 2100 0 0
+
+# adjrange
+adjrange 0 0 4 900 2100 12 4 0 0
 
 # vtxtable
 vtxtable bands 6
@@ -53,8 +58,8 @@ set dyn_notch_min_hz = 120
 set dyn_notch_max_hz = 400
 set gyro_lpf1_dyn_min_hz = 0
 set gyro_lpf1_dyn_max_hz = 550
-set acc_trim_pitch = 4
-set acc_calibration = -4,10,-49,1
+set acc_trim_roll = 2
+set acc_calibration = -34,1,-46,1
 set dshot_bidir = ON
 set dshot_bitbang = AUTO
 set motor_pwm_protocol = DSHOT300
@@ -70,23 +75,24 @@ set osd_rssi_alarm = 0
 set osd_rssi_dbm_alarm = -99
 set osd_cap_alarm = 0
 set osd_alt_alarm = 0
-set osd_vbat_pos = 2401
+set osd_vbat_pos = 2369
 set osd_rssi_pos = 226
-set osd_link_quality_pos = 2369
-set osd_rssi_dbm_pos = 2337
+set osd_link_quality_pos = 2337
+set osd_rssi_dbm_pos = 2305
 set osd_tim_1_pos = 386
 set osd_tim_2_pos = 2454
 set osd_remaining_time_estimate_pos = 33
 set osd_flymode_pos = 2422
 set osd_throttle_pos = 2390
 set osd_vtx_channel_pos = 2081
-set osd_crosshairs_pos = 2253
-set osd_current_pos = 2432
-set osd_mah_drawn_pos = 386
-set osd_craft_name_pos = 2443
+set osd_crosshairs_pos = 205
+set osd_current_pos = 2400
+set osd_mah_drawn_pos = 2434
+set osd_craft_name_pos = 2124
+set osd_pilot_name_pos = 2091
 set osd_home_dist_pos = 98
 set osd_flight_dist_pos = 130
-set osd_warnings_pos = 2378
+set osd_warnings_pos = 2409
 set osd_avg_cell_voltage_pos = 44
 set osd_pit_ang_pos = 97
 set osd_rol_ang_pos = 65
@@ -94,19 +100,23 @@ set osd_disarmed_pos = 267
 set osd_esc_tmp_pos = 163
 set osd_esc_rpm_pos = 150
 set osd_core_temp_pos = 278
+set osd_rate_profile_name_pos = 2102
 set osd_displayport_device = MAX7456
 set system_hse_mhz = 0
 set vtx_band = 5
-set vtx_channel = 1
-set vtx_power = 4
-set vtx_freq = 5658
+set vtx_channel = 8
+set vtx_power = 1
+set vtx_freq = 5917
 set vcd_video_system = NTSC
-set craft_name = AIR65 C
+set craft_name = piolho
+set pilot_name = samueloph
 
 profile 0
 
 # profile 0
 set profile_name = GF 1207
+set vbat_sag_compensation = 100
+set crash_recovery = ON
 set throttle_boost = 0
 set p_pitch = 37
 set i_pitch = 64
@@ -146,16 +156,51 @@ profile 0
 rateprofile 0
 
 # rateprofile 0
-set thr_mid = 28
-set thr_expo = 35
-set thr_hover = 22
-set roll_srate = 58
-set pitch_srate = 58
-set yaw_srate = 50
+set rateprofile_name = scaleoff
+set thr_mid = 23
+set thr_expo = 45
+set thr_hover = 23
+set roll_rc_rate = 16
+set pitch_rc_rate = 16
+set yaw_rc_rate = 16
+set roll_expo = 56
+set pitch_expo = 56
+set yaw_expo = 56
+set roll_srate = 53
+set pitch_srate = 53
+set yaw_srate = 53
 
 rateprofile 1
 
+# rateprofile 1
+set rateprofile_name = scale70
+set roll_rc_rate = 16
+set pitch_rc_rate = 16
+set yaw_rc_rate = 16
+set roll_expo = 56
+set pitch_expo = 56
+set yaw_expo = 56
+set roll_srate = 53
+set pitch_srate = 53
+set yaw_srate = 53
+set throttle_limit_type = SCALE
+set throttle_limit_percent = 70
+
 rateprofile 2
+
+# rateprofile 2
+set rateprofile_name = scale60
+set roll_rc_rate = 16
+set pitch_rc_rate = 16
+set yaw_rc_rate = 16
+set roll_expo = 56
+set pitch_expo = 56
+set yaw_expo = 56
+set roll_srate = 53
+set pitch_srate = 53
+set yaw_srate = 53
+set throttle_limit_type = SCALE
+set throttle_limit_percent = 60
 
 rateprofile 3
 
