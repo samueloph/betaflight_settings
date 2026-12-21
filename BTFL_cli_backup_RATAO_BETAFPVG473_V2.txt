@@ -58,6 +58,7 @@ set dyn_notch_max_hz = 500
 set gyro_lpf1_dyn_min_hz = 0
 set gyro_lpf1_dyn_max_hz = 550
 set acc_calibration = 104,-28,-64,1
+set blackbox_sample_rate = 1/2
 set motor_idle = 350
 set dshot_bidir = ON
 set dshot_bitbang = AUTO
